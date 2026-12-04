@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대학교육 2026 · 각 호 첫 기사 모아보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f6f5f2;
+    --paper:#ffffff;
+    --ink:#1b1d22;
+    --muted:#6b6f78;
+    --line:#e4e2dc;
+    --accent:#1f4e8c;
+    --accent-soft:#e8eef7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:64px 24px 80px}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:40px}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase}
+  h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px;line-height:1.25}
+  .lead{color:var(--muted);font-size:16px}
+  .lead a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+  .count{font-size:14px;color:var(--muted)}
+  .count b{color:var(--ink)}
+  .sort{
+    font:inherit;font-size:14px;background:var(--paper);border:1px solid var(--line);
+    border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--ink);transition:border-color .2s
+  }
+  .sort:hover{border-color:var(--ink)}
+
+  .list{display:flex;flex-direction:column;gap:20px}
+
+  .card{
+    display:grid;grid-template-columns:120px 1fr;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    transition:box-shadow .25s, transform .25s;
+  }
+  .card:hover{box-shadow:0 10px 30px rgba(20,30,50,.08);transform:translateY(-2px)}
+
+  .issue{
+    background:var(--accent);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 10px;text-align:center
+  }
+  .issue .num{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em}
+  .issue .ho{font-size:14px;opacity:.85;margin-top:4px}
+  .issue .year{font-size:12px;opacity:.7;margin-top:10px;letter-spacing:.08em}
+
+  .body{padding:24px 28px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .tag{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:999px}
+  .theme{font-size:13px;color:var(--muted)}
+  .theme::before{content:"특집 · ";}
+
+  .title{font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.01em;margin-bottom:8px}
+  .title a{color:inherit;text-decoration:none}
+  .title a:hover{color:var(--accent)}
+  .person{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .person strong{color:var(--ink);font-weight:600}
+
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:8px;
+    border:1px solid var(--line);color:var(--ink);transition:all .2s
+  }
+  .btn:hover{border-color:var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  footer a{color:inherit}
+
+  @media (max-width:560px){
+    .card{grid-template-columns:1fr}
+    .issue{flex-direction:row;gap:10px;justify-content:flex-start;padding:14px 20px}
+    .issue .num{font-size:26px}
+    .issue .ho,.issue .year{margin-top:0}
+    .body{padding:20px}
+    .title{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">KCUE Magazine · 2026</p>
+    <h1>『대학교육』 2026년<br>각 호 첫 번째 기사</h1>
+    <p class="lead">한국대학교육협의회 『대학교육』 2026년 발행호(231~234호)의 첫 기사인 <b>‘대학교육이 만난 사람’</b>을 한 페이지에 모았습니다. 원문은 <a href="https://magazine.kcue.or.kr/home/kor/main.do" target="_blank" rel="noopener">대학교육 웹진</a>에서 볼 수 있습니다.</p>
+  </header>
+
+  <div class="toolbar">
+    <p class="count">총 <b id="total">0</b>개 호</p>
+    <button class="sort" id="sortBtn" type="button">↓ 최신호부터</button>
+  </div>
+
+  <main class="list" id="list"></main>
+
+  <footer>
+    출처: 한국대학교육협의회 『대학교육』 (<a href="https://magazine.kcue.or.kr" target="_blank" rel="noopener">magazine.kcue.or.kr</a>) · 2026년 12월 4일 기준으로 정리
+  </footer>
+</div>
+
+<script>
+  const BASE = "https://magazine.kcue.or.kr";
+  const issues = [
+    {
+      no: 234, year: 2026, idx: 370, article: 5273,
+      theme: "평생교육 중심 체제로의 전환",
+      section: "대학교육이 만난 사람",
+      title: "고등교육, 국가 미래를 좌우할 핵심 전략으로",
+      person: "이한주", role: "경제·인문사회연구회 이사장"
+    },
+    {
+      no: 233, year: 2026, idx: 369, article: 5255,
+      theme: "대학 통합의 시대, 생존을 넘어 경쟁력으로",
+      section: "대학교육이 만난 사람",
+      title: "꿈을 짓는 예술가 정연두 교수에게 묻는 대학 캠퍼스의 예술적 지평",
+      person: "정연두", role: "교수"
+    },
+    {
+      no: 232, year: 2026, idx: 368, article: 5239,
+      theme: "RISE 시행 1년, 지역혁신은 작동하고 있는가",
+      section: "대학교육이 만난 사람",
+      title: "경계를 넘어 상생하는 고등교육 전환",
+      person: "이기정", role: "한국대학교육협의회 회장(한양대학교 총장)"
+    },
+    {
+      no: 231, year: 2026, idx: 367, article: 5224,
+      theme: "교수, 나는 누구인가",
+      section: "대학교육이 만난 사람",
+      title: "대학이 나아갈 길: 정답주의를 넘어 공공성과 교학동행으로",
+      person: "김신일", role: "서울대학교 명예교수"
+    }
+  ];
+
+  const list = document.getElementById("list");
+  const sortBtn = document.getElementById("sortBtn");
+  let newestFirst = true;
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function render(){
+    const data = [...issues].sort((a,b) => newestFirst ? b.no - a.no : a.no - b.no);
+    list.innerHTML = data.map(it => {
+      const articleUrl = `${BASE}/home/kor/pdf/article/index.do?menuPos=5&idx2=${it.article}`;
+      const tocUrl = `${BASE}/home/kor/publication/edit.do?menuPos=2&idx=${it.idx}&act=detail`;
+      const ebookUrl = `${BASE}/home/kor/pdf/ebook/index.do?menuPos=6&idx=${it.idx}&idx5=${it.no}`;
+      return `
+        <article class="card">
+          <div class="issue">
+            <span class="num">${it.no}</span>
+            <span class="ho">호</span>
+            <span class="year">${it.year}</span>
+          </div>
+          <div class="body">
+            <div class="meta">
+              <span class="tag">${esc(it.section)}</span>
+              <span class="theme">${esc(it.theme)}</span>
+            </div>
+            <h2 class="title"><a href="${articleUrl}" target="_blank" rel="noopener">${esc(it.title)}</a></h2>
+            <p class="person"><strong>${esc(it.person)}</strong> · ${esc(it.role)}</p>
+            <div class="actions">
+              <a class="btn primary" href="${articleUrl}" target="_blank" rel="noopener">기사 읽기</a>
+              <a class="btn" href="${tocUrl}" target="_blank" rel="noopener">이 호 목차</a>
+              <a class="btn" href="${ebookUrl}" target="_blank" rel="noopener">E-book</a>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+    document.getElementById("total").textContent = data.length;
+    sortBtn.textContent = newestFirst ? "↓ 최신호부터" : "↑ 오래된 호부터";
+  }
+
+  sortBtn.addEventListener("click", () => { newestFirst = !newestFirst; render(); });
+  render();
+</script>
+</body>
+</html>
